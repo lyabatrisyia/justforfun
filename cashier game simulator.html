@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cashier Pro Trainer – Cili Merah</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f7adad;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 { color: #a40f19; text-shadow: 1px 1px 2px white; margin-bottom: 10px; }
+    .game-container {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .panel {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      overflow-y: auto;
+      max-height: 85vh;
+    }
+    input {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 12px;
+      border: 2px solid #eee;
+      font-size: 18px;
+      box-sizing: border-box;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #ddd;
+    }
+    .total {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #c1121f;
+      font-size: 26px;
+      text-align: right;
+    }
+    .btn-add { background: #f4acb7; color: black; font-weight: bold; }
+    .btn-complete { background: #a40f19; color: white; margin-top: 20px; }
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover { opacity: 0.8; }
+
+    /* Accordion Style */
+    .menu-btn {
+      background: #f8f8f8;
+      color: #a40f19;
+      text-align: left;
+      padding: 12px 15px;
+      margin-bottom: 5px;
+      font-weight: 700;
+      border: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+    }
+    .menu-btn:hover { background: #eee; }
+    .menu-content {
+      display: none;
+      padding: 5px 15px;
+      background: #fff;
+      border: 1px solid #eee;
+      margin-bottom: 10px;
+      border-radius: 0 0 10px 10px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      border-bottom: 1px solid #f9f9f9;
+    }
+    .price-tag { color: #a40f19; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h1>RESTORAN CILI MERAH</h1>
+<p style="margin-top:-10px; color: #555;">Cashier Memory Training System</p>
+
+<div class="game-container">
+  <div class="panel">
+    <h3>🛒 Pesanan</h3>
+    <input type="number" id="priceInput" step="0.01" placeholder="Masukkan Harga (RM)" onkeypress="if(event.key==='Enter') addPrice()">
+    <button class="btn-add" onclick="addPrice()">Tambah Item</button>
+
+    <div id="orderList" style="margin-top:20px; min-height: 150px;"></div>
+    <div id="total" class="total">Total: RM 0.00</div>
+
+    <button class="btn-complete" onclick="completeOrder()">Selesai & Reset</button>
+  </div>
+
+  <div class="panel">
+    <h3>📋 Rujukan Menu (Full)</h3>
+    
+    <button class="menu-btn" onclick="toggleM('s1')">☕ Sarapan Pagi <span>+</span></button>
+    <div id="s1" class="menu-content">
+      <div class="menu-item"><span>Nasi Lemak (Biasa)</span><span class="price-tag">4.50</span></div>
+      <div class="menu-item"><span>Lontong Biasa</span><span class="price-tag">5.00-6.00</span></div>
+      <div class="menu-item"><span>Bubur Nasi</span><span class="price-tag">3.50-4.00</span></div>
+      <div class="menu-item"><span>Kuih Muih</span><span class="price-tag">0.90-1.20</span></div>
+      <div class="menu-item"><span>Lempeng Pisang/Kelapa</span><span class="price-tag">4.00</span></div>
+      <div class="menu-item"><span>Mee/Bihun/KuehTeow (Kuantiti)</span><span class="price-tag">4.00</span></div>
+      <div class="menu-item"><span>Roti Bakar</span><span class="price-tag">1.80</span></div>
+      <div class="menu-item"><span>Roti Canai / Roti Canai Telur</span><span class="price-tag">1.70/3.00</span></div>
+      <div class="menu-item"><span>Roti Sardin</span><span class="price-tag">4.50</span></div>
+      <div class="menu-item"><span>Laska Kedah</span><span class="price-tag">7.50</span></div>
+      <div class="menu-item"><span>Bihun Sup Utara</span><span class="price-tag">7.5</span></div>
+      <div class="menu-item"><span>Mee Rebus Utara</span><span class="price-tag">8.00</span></div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleM('s2')">🍛 Lauk-Pauk <span>+</span></button>
+    <div id="s2" class="menu-content">
+      <div class="menu-item"><span>Nasi Putih</span><span class="price-tag">2.00-2.50</span></div>
+      <div class="menu-item"><span>Ikan Jenahak Kari/Pari Asam Pedas</span><span class="price-tag">7.50-9.00</span></div>
+      <div class="menu-item"><span>Kepala Ikan</span><span class="price-tag">15.00-20.00</span></div>
+      <div class="menu-item"><span>Ikan Cencaru / Kembung / Keli</span><span class="price-tag">7.00-8.50</span></div>
+      <div class="menu-item"><span>Ikan Kembung</span><span class="price-tag">7.00-8.50</span></div>
+      <div class="menu-item"><span>Ikan Pari Bakar</span><span class="price-tag">7.00-10.00</span></div>
+      <div class="menu-item"><span>Ikan Kembung (Sambal/Bakar)</span><span class="price-tag">5.50-7.50</span></div>
+      <div class="menu-item"><span>Ikan Keli (Sambal/Bakar)</span><span class="price-tag">7.50-8.00</span></div>
+      <div class="menu-item"><span>Ikan Gelama Masin</span><span class="price-tag">2.00-3.00</span></div>
+      <div class="menu-item"><span>Kari Ikan Masin</span><span class="price-tag">4.00-4.50</span></div>
+      <div class="menu-item"><span>Ikan Bawal Kecil</span><span class="price-tag">1.00</span></div>
+      <div class="menu-item"><span>Ayam Goreng</span><span class="price-tag">6.00</span></div>
+      <div class="menu-item"><span>Ayam (Kari/Sup)</span><span class="price-tag">3.00-3.50</span></div>
+      <div class="menu-item"><span>Ayam Masak (Merah/Goreng/Kurma)</span><span class="price-tag">6.50-7.00</span></div>
+      <div class="menu-item"><span>Ayam Rendang</span><span class="price-tag">3.00-3.50</span></div>
+      <div class="menu-item"><span>Daging (Kari/Rendang/Dendeng) [1senduk]</span><span class="price-tag">6.00-8.00</span></div>
+      <div class="menu-item"><span>Pajeri Nenas</span><span class="price-tag">2.00-2.50</span></div>
+      <div class="menu-item"><span>Terung (Pajeri/Sambal)</span><span class="price-tag">2.50-3.00</span></div>
+      <div class="menu-item"><span>Telur Dadar</span><span class="price-tag">2.50-3.00</span></div>
+      <div class="menu-item"><span>Telur Mata</span><span class="price-tag">1.80</span></div>
+      <div class="menu-item"><span>Telur Masak Tomato</span><span class="price-tag">2.00</span></div>
+      <div class="menu-item"><span>Telur Itik Sambal</span><span class="price-tag">2.50</span></div>
+      <div class="menu-item"><span>Telur Asin</span><span class="price-tag">1.00</span></div>
+      <div class="menu-item"><span>Tempe Ikan Bilis</span><span class="price-tag">2.50</span></div>
+      <div class="menu-item"><span>Kerang Sambal</span><span class="price-tag">3.00</span></div>
+      <div class="menu-item"><span>Hati/Pedal (Sepasang)</span><span class="price-tag">2.50</span></div>
+      <div class="menu-item"><span>Paru</span><span class="price-tag">1.00-2.00</span></div>
+      <div class="menu-item"><span>Kupang</span><span class="price-tag">3.00</span></div>
+      <div class="menu-item"><span>Bergedil</span><span class="price-tag">2.50</span></div>
+      <div class="menu-item"><span>Sotong Sambal</span><span class="price-tag">6.00-8.00</span></div>
+      <div class="menu-item"><span>Sayur</span><span class="price-tag">2.00-3.00</span></div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleM('s3')">🍲 Masakan Utara <span>+</span></button>
+    <div id="s3" class="menu-content">
+      <div class="menu-item"><span>Bihun Sup Utara / Laksa Kedah</span><span class="price-tag">7.50</span></div>
+      <div class="menu-item"><span>Mee Rebus Utara</span><span class="price-tag">8.00</span></div>
+      <div class="menu-item"><span>Chicken Chop Hainan</span><span class="price-tag">13.00</span></div>
+      <div class="menu-item"><span>Lontong Kering (+serunding dan rendang)</span><span class="price-tag">8.00</span></div>
+      <div class="menu-item"><span>Lempeng Pisang / Kelapa</span><span class="price-tag">4.00</span></div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleM('s4')">🍳 Nasi Goreng <span>+</span></button>
+    <div id="s4" class="menu-content">
+      <div class="menu-item"><span>Biasa / Cina</span><span class="price-tag">7.50</span></div>
+      <div class="menu-item"><span>Ikan Masin / Kampung</span><span class="price-tag">8.00</span></div>
+      <div class="menu-item"><span>Ayam / USA / Ayam Kunyit / Paprik Campur</span><span class="price-tag">10.00</span></div>
+      <div class="menu-item"><span>Ikan / Seafood / Kerabu / Pataya / Paprik</span><span class="price-tag">9.00</span></div>
+      <div class="menu-item"><span>Ikan Petai</span><span class="price-tag">9.50</span></div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleM('s5')">🥘 A'La Carte <span>+</span></button>
+    <div id="s5" class="menu-content">
+      <div class="menu-item"><span>Tom Yam Biasa</span><span class="price-tag">8.50</span></div>
+      <div class="menu-item"><span>Tom Yam Canpur</span><span class="price-tag">9.00</span></div>
+      <div class="menu-item"><span>Tom Yam Seafood</span><span class="price-tag">9.50</span></div>
+      <div class="menu-item"><span>Mee/Bihun Tom Yam</span><span class="price-tag">9.50</span></div>
+      <div class="menu-item"><span>Sup Ayam/Daging</span><span class="price-tag">8.50</span></div>
+      <div class="menu-item"><span>Sup Campur</span><span class="price-tag">9.50</span></div>
+      <div class="menu-item"><span>Kangkung Belacan / Kailan Ikan Masin</span><span class="price-tag">7.00</span></div>
+      <div class="menu-item"><span>Goreng Kunyit</span><span class="price-tag">7.50</span></div>
+      <div class="menu-item"><span>Paprik / Masak Merah / Cili / Halia</span><span class="price-tag">8.00</span></div>
+      <div class="menu-item"><span>Paprik Campur</span><span class="price-tag">8.50</span></div>
+      <div class="menu-item"><span>Masak Seafood</span><span class="price-tag">8.50</span></div>
+      <div class="menu-item"><span>Udang / Sotong Goreng Tepung</span><span class="price-tag">8.50</span></div>
+      <div class="menu-item"><span>Telur Bistik / Bungkus</span><span class="price-tag">8.50</span></div>
+      <div class="menu-item"><span>Telur Mata Kerbau</span><span class="price-tag">1.80/span></div>
+      <div class="menu-item"><span>Telur Dadar</span><span class="price-tag">2.50</span></div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleM('s6')">🍜 Mee / Mihun / Kueh Teow <span>+</span></button>
+    <div id="s6" class="menu-content">
+      <div class="menu-item"><span>Goreng</span><span class="price-tag">7.50</span></div>
+      <div class="menu-item"><span>Bandung / Hainan / Udang / Kungfu</span><span class="price-tag">9.00</span></div>
+      <div class="menu-item"><span>Mee Goreng Mamak</span><span class="price-tag">8.00</span></div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleM('s7')">🫓 Roti <span>+</span></button>
+    <div id="s7" class="menu-content">
+      <div class="menu-item"><span>Roti Canai</span><span class="price-tag">1.70</span></div>
+      <div class="menu-item"><span>Roti Telur</span><span class="price-tag">3.00</span></div>
+      <div class="menu-item"><span>Roti Bom / Bawang / Planta</span><span class="price-tag">2.70</span></div>
+      <div class="menu-item"><span>Roti Sardin</span><span class="price-tag">4.50</span></div>
+    </div>
+
+    <button class="menu-btn" onclick="toggleM('s8')">🥤 Minuman (P=Panas, S=Sejuk) <span>+</span></button>
+    <div id="s8" class="menu-content">
+      <div class="menu-item"><span>Sirap / Teh O / Kopi O</span><span class="price-tag">2.30(P) 2.60(S)</span></div>
+      <div class="menu-item"><span>Sirap Bandung</span><span class="price-tag">3.10(P) 3.30(S)</span></div>
+      <div class="menu-item"><span>Air Buah</span><span class="price-tag">5.00(P) 5.30(S)</span></div>
+      <div class="menu-item"><span>Teh / Kopi</span><span class="price-tag">2.80(P) 3.10(S)</span></div>
+      <div class="menu-item"><span>Milo / Nescafe / Horlick</span><span class="price-tag">3.30(P) 3.80(S)</span></div>
+      <div class="menu-item"><span>Limau</span><span class="price-tag">2.50(P) 2.80(S)</span></div>
+      <div class="menu-item"><span>Tembikai Laici</span><span class="price-tag">6.50(P) 6.80(S)</span></div>
+      <div class="menu-item"><span>Teh O Ais Laici / Sirap Laici</span><span class="price-tag">5.50(P) 5.80(S)</span></div>
+      <div class="menu-item"><span>Limau Asam Boi</span><span class="price-tag">3.8(P) 4.10(S)</span></div>
+      <div class="menu-item"><span>Lemon Asam Boi</span><span class="price-tag">4.50(P) 4.80(S)</span></div>
+      <div class="menu-item"><span>Lemon</span><span class="price-tag">3.80(P) 4.30(S)</span></div>
+      <div class="menu-item"><span>Air Kosong</span><span class="price-tag">0.30(P) 0.50(S)</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let total = 0;
+
+  function toggleM(id) {
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function addPrice() {
+    const input = document.getElementById('priceInput');
+    const val = parseFloat(input.value);
+    if (!val) return;
+
+    const list = document.getElementById('orderList');
+    const div = document.createElement('div');
+    div.className = 'order-item';
+    div.innerHTML = `<span>Item ${list.children.length + 1}</span><span>RM ${val.toFixed(2)}</span>`;
+    list.appendChild(div);
+
+    total += val;
+    document.getElementById('total').innerText = 'Total: RM ' + total.toFixed(2);
+    input.value = '';
+    input.focus();
+  }
+
+  function completeOrder() {
+    if (total === 0) return;
+    alert("Jumlah perlu dibayar: RM " + total.toFixed(2));
+    document.getElementById('orderList').innerHTML = '';
+    total = 0;
+    document.getElementById('total').innerText = 'Total: RM 0.00';
+  }
+</script>
+
+</body>
+</html>
+
